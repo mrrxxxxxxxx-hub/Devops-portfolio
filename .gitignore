@@ -1,0 +1,21 @@
+# Secrets & Environment files
+.env
+*.env
+!.env.example
+
+# Terraform state, cache & real variables
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Private keys
+*.pem
+*.key
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFlix - Watch TV Shows Online</title>
+    <style>
+        :root { --netflix-red: #E50914; --netflix-dark: #141414; }
+        body { background-color: var(--netflix-dark); color: white; font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        
+        /* Premium Navbar */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0)); position: fixed; top: 0; width: 100%; z-index: 1000; box-sizing: border-box; transition: background 0.3s; }
+        .logo { color: var(--netflix-red); font-size: 32px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 25px; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #b3b3b3; }
+        
+        /* Plus Icon for Upload */
+        .upload-icon-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); border-radius: 50%; width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; font-size: 18px; color: white; text-decoration: none !important; margin-left: 25px; }
+        .upload-icon-btn:hover { background: white; color: black; border-color: white; transform: scale(1.1); }
+        
+        .nav-links .logout-btn { background-color: var(--netflix-red); padding: 6px 16px; border-radius: 4px; border: none; font-weight: bold; }
+        .nav-links .logout-btn:hover { background-color: #f40612; color: white; }
+
+        /* Clean Hero Section */
+        .hero { height: 75vh; background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.8) 100%), linear-gradient(to top, var(--netflix-dark) 0%, transparent 20%), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bcae-07a3f8dc141a/f6d7434e-d6de-4185-a6d4-c77a2d087373/US-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; padding: 0 60px; }
+        .hero h1 { font-size: 60px; margin: 0 0 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); max-width: 600px; line-height: 1.1; }
+        .hero p { font-size: 20px; color: #fff; margin: 0 0 30px 0; max-width: 500px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .hero-buttons button { background: white; color: black; border: none; padding: 10px 24px; font-size: 18px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-right: 15px; display: inline-flex; align-items: center; gap: 8px; }
+        .hero-buttons button:hover { background: rgba(255,255,255,0.7); }
+        
+        /* Main Container */
+        .container { padding: 0 60px 60px 60px; margin-top: 20px; position: relative; z-index: 10; }
+
+        /* Movies Grid */
+        .section-title { font-size: 20px; margin-bottom: 20px; font-weight: bold; color: #e5e5e5; }
+        .movies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .movie-card { background-color: #1f1f1f; border-radius: 4px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; cursor: pointer; }
+        .movie-card:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.8); z-index: 2; }
+        .movie-card img { width: 100%; height: 300px; object-fit: cover; display: block; border-radius: 4px; }
+        
+        .card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .movie-card:hover .card-overlay { opacity: 1; }
+        .card-overlay h4 { margin: 0 0 15px 0; font-size: 16px; text-align: center; padding: 0 10px; }
+        .watch-btn-small { background-color: var(--netflix-red); color: white; border: none; padding: 8px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .watch-btn-small:hover { transform: scale(1.05); }
+        
+        .empty-state { color: #777; font-size: 18px; grid-column: 1 / -1; padding: 40px 0; }
+
+        /* Upload Modal (Hidden by default) */
+        #uploadModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .upload-modal-content { background-color: #181818; border: 1px solid #333; padding: 40px; border-radius: 8px; width: 100%; max-width: 500px; position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
+        .close-upload { position: absolute; top: 15px; right: 20px; background: none; border: none; color: #aaa; font-size: 24px; cursor: pointer; transition: 0.3s; }
+        .close-upload:hover { color: white; transform: rotate(90deg); }
+        .upload-modal-content h3 { margin-top: 0; font-size: 24px; margin-bottom: 25px; color: white; }
+        
+        .form-row { margin-bottom: 20px; }
+        .form-control { width: 100%; padding: 14px; background-color: #333; border: none; color: white; border-radius: 4px; box-sizing: border-box; font-size: 16px; outline: none; }
+        .form-control:focus { background-color: #444; }
+        .file-group { background: #222; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px dashed #555; }
+        .file-group label { display: block; color: #ccc; font-size: 14px; margin-bottom: 10px; font-weight: 500; }
+        input[type="file"] { color: #fff; font-size: 13px; }
+        .btn-upload { background-color: var(--netflix-red); color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; }
+        .btn-upload:hover { background-color: #f40612; }
+
+        /* Video Player Modal */
+        #videoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 3000; flex-direction: column; justify-content: center; align-items: center; }
+        .video-modal-content { position: relative; width: 85%; max-width: 1000px; }
+        .close-video-btn { position: absolute; top: -50px; right: 0; background: transparent; color: white; border: none; font-size: 20px; cursor: pointer; font-weight: bold; opacity: 0.7; transition: 0.3s; }
+        .close-video-btn:hover { opacity: 1; transform: scale(1.1); }
+        video { width: 100%; border-radius: 8px; background: black; box-shadow: 0 10px 30px rgba(0,0,0,0.9); outline: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar with Plus Icon -->
+    <nav>
+        <a href="dashboard.html" class="logo">MyFlix</a>
+        <div class="nav-links">
+            <a href="dashboard.html" style="font-weight: bold;">Home</a>
+            <a href="account.html">Account</a>
+            <!-- MAGIC UPLOAD BUTTON -->
+            <a href="#" onclick="openUpload()" class="upload-icon-btn" title="Add New Movie">➕</a>
+            <a href="/" class="logout-btn">Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- Clean Hero Section -->
+    <div class="hero">
+        <h1>Unlimited movies, TV shows, and more.</h1>
+        <p>Powered by AWS Cloud Architecture. Stream anywhere, anytime.</p>
+        <div class="hero-buttons">
+            <button>▶ Play</button>
+            <button style="background: rgba(109, 109, 110, 0.7); color: white;">ℹ More Info</button>
+        </div>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="container">
+        <div class="section-title">Trending Now</div>
+        <div class="movies-grid" id="moviesGrid">
+            <div class="empty-state">Loading titles from AWS RDS Cloud...</div>
+        </div>
+    </div>
+
+    <!-- HIDDEN UPLOAD MODAL -->
+    <div id="uploadModal">
+        <div class="upload-modal-content">
+            <button class="close-upload" onclick="closeUpload()">✖</button>
+            <h3>Add New Movie to Cloud</h3>
+            <form action="/upload-movie" method="POST" enctype="multipart/form-data">
+                <div class="form-row">
+                    <input type="text" name="title" class="form-control" placeholder="Movie Title (e.g. Interstellar)" required>
+                </div>
+                <div class="file-group">
+                    <label>🎬 Choose Movie Poster (Image):</label>
+                    <input type="file" name="poster" accept="image/*" required>
+                </div>
+                <div class="file-group">
+                    <label>🎥 Choose Movie File (Video MP4):</label>
+                    <input type="file" name="video" accept="video/*" required>
+                </div>
+                <button type="submit" class="btn-upload">Publish to MyFlix</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <div id="videoModal">
+        <div class="video-modal-content">
+            <button class="close-video-btn" onclick="closeVideo()">✖ Close Player</button>
+            <video id="myPlayer" controls controlsList="nodownload"></video>
+        </div>
+    </div>
+
+    <script>
+        // Fetch and display movies
+        async function fetchMovies() {
+            try {
+                const res = await fetch('/api/movies');
+                const movies = await res.json();
+                const grid = document.getElementById('moviesGrid');
+                grid.innerHTML = '';
+                
+                if(movies.length === 0) {
+                    grid.innerHTML = '<div class="empty-state">No movies found. Click the + icon in navbar to add one!</div>';
+                    return;
+                }
+
+                movies.forEach(movie => {
+                    grid.innerHTML += `
+                        <div class="movie-card">
+                            <img src="${movie.image_url}" alt="${movie.title}">
+                            <div class="card-overlay">
+                                <h4>${movie.title}</h4>
+                                <button onclick="playVideo('${movie.video_url}')" class="watch-btn-small">▶ Play</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                console.error("Error loading movies:", err);
+            }
+        }
+
+        // Upload Modal Functions
+        function openUpload() { document.getElementById('uploadModal').style.display = 'flex'; }
+        function closeUpload() { document.getElementById('uploadModal').style.display = 'none'; }
+
+        // Video Player Functions
+        function playVideo(url) {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('myPlayer');
+            player.src = url;
+            modal.style.display = 'flex';
+            player.play();
+        }
+
+        function closeVideo() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('myPlayer');
+            player.pause();
+            player.src = '';
+            modal.style.display = 'none';
+        }
+
+        fetchMovies();
+    </script>
+</body>
+</html>

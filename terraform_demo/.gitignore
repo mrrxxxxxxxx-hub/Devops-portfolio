@@ -1,0 +1,13 @@
+# Local Terraform State & Cache
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Secret Variables & Passwords
+*.tfvars
+*.tfvars.json
+.env*
+*.env
+*.pem
+*.key
+!terraform.tfvars.example

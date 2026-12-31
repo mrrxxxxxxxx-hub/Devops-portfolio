@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mirza Ghalib College - Portal</title>
+    <style>
+        body { margin: 0; padding: 0; background: linear-gradient(to right, #141e30, #243b55); color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .glass-panel { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 15px 25px rgba(0,0,0,0.5); width: 350px; text-align: center; }
+        h2 { color: #00d2ff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        p { font-size: 14px; color: #ccc; margin-bottom: 30px; }
+        input { width: 90%; padding: 12px; margin: 10px 0; background: rgba(0, 0, 0, 0.3); border: 1px solid #00d2ff; color: white; border-radius: 5px; outline: none; }
+        button { width: 100%; padding: 12px; margin-top: 20px; background: #00d2ff; border: none; color: #000; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        button:hover { background: #00a8cc; box-shadow: 0 0 10px #00d2ff; }
+    </style>
+</head>
+<body>
+    <div class="glass-panel">
+        <h2>Mirza Ghalib College</h2>
+        <p>Premium Student Portal</p>
+        <form action="/addUser" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email ID" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Register Student</button>
+        </form>
+    </div>
+</body>
+</html>

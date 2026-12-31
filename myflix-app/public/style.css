@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+
+.showcase {
+    width: 100%;
+    height: 100vh;
+    /* Netflix jaisa dark background image */
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://assets.nflxext.com/ffe/siteui/vlv3/ab180a27-b661-44d7-a6d9-940cb32f2f4a/7fb62e44-31fd-4e1f-b6ad-0b5c8c2a20ef/IN-en-20231009-popsignuptwoweeks-perspective_alpha_website_large.jpg') no-repeat center center/cover;
+}
+
+.showcase-top {
+    height: 90px;
+    padding: 20px 50px;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.showcase-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 90px);
+}
+
+.form-container {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 60px 68px 40px;
+    border-radius: 4px;
+    width: 450px;
+}
+
+.form-container h2 {
+    margin-bottom: 28px;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 4px;
+    border: none;
+    background: #333;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-group input:focus {
+    background: #454545;
+    outline: none;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    background: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s ease-in;
+}
+
+.btn-primary:hover {
+    background: #f40612;
+}
+
+.help-text {
+    margin-top: 15px;
+    color: #737373;
+    font-size: 1rem;
+}
+
+.help-text a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.help-text a:hover {
+    text-decoration: underline;
+}

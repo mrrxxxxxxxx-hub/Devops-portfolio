@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFlix - Watch TV Shows Online, Watch Movies Online</title>
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-dark: #141414;
+            --netflix-gray: #333333;
+        }
+
+        body {
+            background-color: var(--netflix-dark);
+            color: white;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            color: var(--netflix-red);
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #b3b3b3;
+        }
+
+        .nav-links .logout-btn {
+            background-color: var(--netflix-red);
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .nav-links .logout-btn:hover {
+            background-color: #f40612;
+            color: white;
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(20,20,20,1)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bcae-07a3f8dc141a/f6d7434e-d6de-4185-a6d4-c77a2d087373/US-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 60px 50px 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #d1d1d1;
+            margin: 0 0 20px 0;
+            max-width: 600px;
+        }
+
+        /* Main Container */
+        .container {
+            padding: 20px 60px 60px 60px;
+        }
+
+        /* Upload Panel (Sleek Netflix Card Style) */
+        .upload-container {
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            max-width: 700px;
+        }
+
+        .upload-container h3 {
+            margin-top: 0;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-left: 4px solid var(--netflix-red);
+            padding-left: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            flex: 1;
+            padding: 12px 15px;
+            background-color: #333;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #888;
+            background-color: #222;
+        }
+
+        input[type="file"] {
+            color: #aaa;
+            padding: 10px 0;
+        }
+
+        .btn-upload {
+            background-color: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-upload:hover {
+            background-color: #f40612;
+            transform: scale(1.02);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* Movie Grid (Netflix Row Style) */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .movie-card {
+            background-color: #1f1f1f;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-info {
+            padding: 15px;
+            background: linear-gradient(to top, #181818, #1f1f1f);
+        }
+
+        .movie-info h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-info p {
+            margin: 0;
+            color: #8c8c8c;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            color: #777;
+            font-style: italic;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: #181818;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="homepage.html" class="logo">MyFlix</a>
+        <div class="nav-links">
+            <a href="homepage.html" style="font-weight: bold;">Home</a>
+            <a href="account.html">Account</a>
+            <a href="/logout" class="logout-btn">Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Unlimited Movies & More.</h1>
+        <p>Watch anywhere. Cloud-powered streaming architecture built on AWS S3 & RDS.</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Upload Form Panel -->
+        <div class="upload-container">
+            <h3>Add New Title to Cloud Storage 🚀</h3>
+            <form action="/upload-movie" method="POST" enctype="multipart/form-data">
+                <div class="form-row">
+                    <input type="text" name="title" class="form-control" placeholder="Movie / Show Title (e.g. Interstellar)" required>
+                </div>
+                <div class="form-row" style="align-items: center;">
+                    <input type="file" name="poster" accept="image/*" required>
+                    <button type="submit" class="btn-upload">Publish to Grid</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="section-title">Trending Now on MyFlix 🍿</div>
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Dynamically rendered via JS -->
+            <div class="empty-state">Loading titles from AWS RDS Cloud...</div>
+        </div>
+
+    </div>
+
+    <script>
+        async function fetchMovies() {
+            try {
+                const res = await fetch('/api/movies');
+                const movies = await res.json();
+                const grid = document.getElementById('moviesGrid');
+                grid.innerHTML = '';
+                
+                if(movies.length === 0) {
+                    grid.innerHTML = '<div class="empty-state">No movies found in database. Be the first to publish a title above!</div>';
+                    return;
+                }
+
+                movies.forEach(movie => {
+                    grid.innerHTML += `
+                        <div class="movie-card">
+                            <img src="${movie.image_url}" alt="${movie.title}">
+                            <div class="movie-info">
+                                <h4>${movie.title}</h4>
+                                <p>Uploaded by: ${movie.uploaded_by || 'Admin'}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                console.error("Error loading movies:", err);
+                document.getElementById('moviesGrid').innerHTML = '<div class="empty-state" style="color: #e50914;">Failed to fetch catalog from server.</div>';
+            }
+        }
+        
+        fetchMovies();
+    </script>
+</body>
+</html>
